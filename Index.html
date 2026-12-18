@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Nipa ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  background:radial-gradient(circle,#48134f,#170724,#08020e);
+  color:white;
+  font-family:Georgia,"Noto Serif Bengali",serif;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+section{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:25px 15px;
+  position:relative;
+}
+
+.hidden{display:none!important}
+
+h1{
+  color:#ffc5e8;
+  text-shadow:0 0 20px #ff3ca6;
+  font-size:clamp(30px,7vw,48px);
+}
+
+p{line-height:1.9;color:#ffe1f3}
+
+button{
+  border:0;
+  padding:15px 28px;
+  border-radius:40px;
+  background:linear-gradient(45deg,#ed1689,#ff82bd);
+  color:white;
+  font-size:17px;
+  margin:15px;
+  box-shadow:0 0 25px #ff3ca6;
+  cursor:pointer;
+}
+
+/* 3D GIFT */
+
+.giftScene{perspective:800px;margin:65px}
+
+.gift{
+  width:150px;
+  height:120px;
+  position:relative;
+  transform-style:preserve-3d;
+  animation:float 2s infinite alternate;
+}
+
+.giftBody{
+  position:absolute;
+  bottom:0;
+  width:150px;
+  height:100px;
+  background:linear-gradient(135deg,#ff62b5,#a00065);
+  border:2px solid #ffc4e6;
+  border-radius:5px;
+}
+
+.giftBody:after{
+  content:"";
+  position:absolute;
+  left:62px;
+  height:100%;
+  width:25px;
+  background:#ffe2a3;
+}
+
+.lid{
+  position:absolute;
+  top:0;
+  left:-10px;
+  width:170px;
+  height:25px;
+  background:#ff91cb;
+  z-index:2;
+  transition:1s;
+  transform-origin:left;
+}
+
+.gift.open .lid{
+  transform:translateY(-100px) rotate(-20deg);
+}
+
+@keyframes float{
+  to{transform:translateY(-18px) rotateY(10deg)}
+}
+
+/* PHOTO FRAME */
+
+.photoFrame{
+  width:min(290px,85vw);
+  padding:12px;
+  border:3px solid #ffb4df;
+  border-radius:20px;
+  background:linear-gradient(135deg,#ffb4df,#a32c83,#ffe6f5);
+  box-shadow:0 0 35px #ff48b7;
+  transform-style:preserve-3d;
+  animation:photoFloat 4s infinite ease-in-out;
+  margin:25px auto;
+}
+
+.photoFrame img{
+  width:100%;
+  height:340px;
+  object-fit:cover;
+  object-position:center;
+  border-radius:12px;
+  display:block;
+}
+
+@keyframes photoFloat{
+  0%,100%{transform:rotateY(-7deg) translateY(0)}
+  50%{transform:rotateY(7deg) translateY(-12px)}
+}
+
+/* 3D CAKE */
+
+.cakeScene{
+  perspective:700px;
+  margin:30px;
+  height:175px;
+  display:flex;
+  align-items:flex-end;
+}
+
+.cake{
+  width:200px;
+  height:110px;
+  position:relative;
+  transform:rotateX(-10deg) rotateY(-15deg);
+  background:linear-gradient(90deg,#a32975,#ff9bc9,#bd397e);
+  border-radius:0 0 18px 18px;
+  box-shadow:0 15px 30px #0008;
+}
+
+.cakeTop{
+  position:absolute;
+  width:200px;
+  height:60px;
+  top:-25px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#fff0fa,#ff9acb);
+}
+
+.candle{
+  position:absolute;
+  width:12px;
+  height:45px;
+  background:repeating-linear-gradient(45deg,white,white 5px,#ff4a9e 5px,#ff4a9e 10px);
+  top:-65px;
+  left:94px;
+}
+
+.flame{
+  position:absolute;
+  width:14px;
+  height:22px;
+  top:-20px;
+  background:orange;
+  border-radius:50%;
+  box-shadow:0 0 20px orange;
+  animation:flicker .4s infinite alternate;
+}
+
+.flame.off{display:none}
+
+@keyframes flicker{
+  to{transform:scale(.7) rotate(10deg)}
+}
+
+/* MESSAGE */
+
+.card{
+  max-width:570px;
+  width:100%;
+  padding:25px;
+  border:1px solid #ffb4df66;
+  border-radius:20px;
+  background:#ffffff12;
+  box-shadow:0 0 30px #ff3ca630;
+  margin:20px 0;
+  line-height:2;
+  color:#ffe2f3;
+}
+
+.card h2{color:#ffb8df;margin-bottom:15px}
+
+/* COUNTDOWN */
+
+.timer{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin:20px;
+}
+
+.time{
+  background:#a50d67;
+  padding:12px;
+  min-width:65px;
+  border-radius:12px;
+  box-shadow:0 0 15px #ff42a8;
+}
+
+.time span{display:block;font-size:25px;font-weight:bold}
+
+/* ANIMATIONS */
+
+.particle{
+  position:fixed;
+  bottom:-30px;
+  z-index:10;
+  pointer-events:none;
+  animation:rise 7s linear forwards;
+}
+
+@keyframes rise{
+  to{transform:translateY(-110vh) rotate(500deg);opacity:0}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+
+<section id="intro">
+
+<h1>A Surprise For You ❤️</h1>
+
+<p>My Dear Nipa, তোমার জন্য একটা উপহার আছে...</p>
+
+<div class="giftScene">
+  <div class="gift" id="gift">
+    <div class="giftBody"></div>
+    <div class="lid"></div>
+  </div>
+</div>
+
+<button onclick="openGift()">🎁 Open Your Gift</button>
+
+</section>
+
+
+<!-- BIRTHDAY -->
+
+<section id="birthday" class="hidden">
+
+<h1>🎂 Happy Birthday 🎂</h1>
+
+<h1 style="font-size:55px;margin-top:15px">
+Nipa ❤️
+</h1>
+
+<p>My Beautiful Wife, You Are My Happiness 🌹</p>
+
+
+<!-- NIPA PHOTO -->
+
+<div class="photoFrame">
+  <img src="nipa.jpg" alt="Nipa's Beautiful Photo">
+</div>
+
+<p>My Favorite Person In This World ❤️</p>
+
+
+<!-- CAKE -->
+
+<div class="cakeScene">
+
+  <div class="cake">
+    <div class="cakeTop"></div>
+    <div class="candle">
+      <div class="flame" id="flame"></div>
+    </div>
+  </div>
+
+</div>
+
+<button onclick="blowCandle()">🌬️ Blow The Candle</button>
+
+
+<!-- COUNTDOWN -->
+
+<div class="card">
+
+<h2>💍 Birthday Countdown</h2>
+
+<div class="timer">
+  <div class="time"><span id="days">00</span>Days</div>
+  <div class="time"><span id="hours">00</span>Hours</div>
+  <div class="time"><span id="minutes">00</span>Minutes</div>
+  <div class="time"><span id="seconds">00</span>Seconds</div>
+</div>
+
+<p id="timerMessage">Counting moments until your birthday ❤️</p>
+
+</div>
+
+
+<!-- LOVE LETTER -->
+
+<div class="card">
+
+<h2>💌 My Dear Nipa</h2>
+
+<p>
+শুভ জন্মদিন আমার প্রিয় Nipa! ❤️
+</p>
+
+<p>
+তুমি আমার জীবনের সবচেয়ে সুন্দর
+একটি উপহার। তোমার হাসি আমার
+পৃথিবীটাকে আরও সুন্দর করে তোলে।
+</p>
+
+<p>
+হয়তো সবসময় তোমার পাশে থাকতে
+পারি না, কিন্তু আমার হৃদয়ের প্রতিটি
+স্পন্দনে তুমি আছো।
+</p>
+
+<p>
+তোমার প্রতিটি স্বপ্ন পূরণ হোক।
+তোমার জীবন সুখ, শান্তি ও ভালোবাসায়
+ভরে উঠুক।
+</p>
+
+<p>
+আমি চাই তোমার সাথে জীবনের
+প্রতিটি সকাল, প্রতিটি সন্ধ্যা
+এবং প্রতিটি সুন্দর মুহূর্ত কাটাতে।
+</p>
+
+<h2 style="margin-top:20px">
+I Love You Forever, Nipa ❤️
+</h2>
+
+<p>তুমি আমার আজ, তুমি আমার আগামী। 🌹</p>
+
+</div>
+
+<h2>Happy Birthday My Love! 🎂</h2>
+
+<p style="margin-top:15px">
+Made With Endless Love ❤️
+</p>
+
+</section>
+
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+
+<script>
+
+// OPEN GIFT
+
+function openGift(){
+
+  document.getElementById("gift").classList.add("open");
+
+  const music=document.getElementById("music");
+  music.play().catch(()=>{});
+
+  setTimeout(()=>{
+
+    document.getElementById("intro").classList.add("hidden");
+
+    document.getElementById("birthday").classList.remove("hidden");
+
+    startAnimation();
+
+  },1200);
+
+}
+
+
+// BLOW CANDLE
+
+function blowCandle(){
+
+  document.getElementById("flame").classList.add("off");
+
+  document.querySelector("#birthday button").innerText =
+    "❤️ Make A Wish!";
+
+  for(let i=0;i<30;i++){
+    setTimeout(createParticle,i*70);
+  }
+
+}
+
+
+// COUNTDOWN TO JANUARY 1, 2027
+
+const birthdayDate=new Date("2027-01-01T00:00:00");
+
+function countdown(){
+
+  const now=new Date();
+  let diff=birthdayDate-now;
+
+  if(diff<=0){
+
+    ["days","hours","minutes","seconds"].forEach(id=>{
+      document.getElementById(id).innerText="00";
+    });
+
+    document.getElementById("timerMessage").innerText=
+      "Happy Birthday Nipa! ❤️";
+
+    return;
+  }
+
+  document.getElementById("days").innerText=
+    Math.floor(diff/86400000);
+
+  document.getElementById("hours").innerText=
+    Math.floor(diff/3600000)%24;
+
+  document.getElementById("minutes").innerText=
+    Math.floor(diff/60000)%60;
+
+  document.getElementById("seconds").innerText=
+    Math.floor(diff/1000)%60;
+
+}
+
+countdown();
+setInterval(countdown,1000);
+
+
+// FLOATING HEARTS & ROSES
+
+const symbols=["❤️","💕","🌹","🌸","💖","✨"];
+
+function createParticle(){
+
+  const p=document.createElement("div");
+
+  p.className="particle";
+
+  p.innerText=symbols[
+    Math.floor(Math.random()*symbols.length)
+  ];
+
+  p.style.left=Math.random()*100+"vw";
+
+  p.style.fontSize=(18+Math.random()*22)+"px";
+
+  p.style.animationDuration=(5+Math.random()*5)+"s";
+
+  document.body.appendChild(p);
+
+  setTimeout(()=>p.remove(),11000);
+
+}
+
+function startAnimation(){
+
+  setInterval(createParticle,400);
+
+}
+
+</script>
+
+</body>
+</html>
